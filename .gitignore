@@ -1,0 +1,28 @@
+# Environment files - CRITICAL for security
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+
+# IDE files (project-wide)
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs (project-wide)
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Documentation builds
+docs/_build/
+docs/node_modules/
