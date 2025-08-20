@@ -1,4 +1,3 @@
-// Enhanced Gmail integration with better selectors and error handling
 
 class GmailAIAssistant {
     constructor() {
@@ -9,7 +8,6 @@ class GmailAIAssistant {
     init() {
         if (this.isInitialized) return;
         
-        // Wait for Gmail to load completely
         this.waitForGmailLoad().then(() => {
             console.log('Gmail loaded, initializing AI assistant...');
             this.addAIReplyButton();
@@ -21,7 +19,6 @@ class GmailAIAssistant {
     waitForGmailLoad() {
         return new Promise((resolve) => {
             const checkGmail = () => {
-                // Check if Gmail's main interface is loaded
                 const mainArea = document.querySelector('div[role="main"]');
                 const gmailContainer = document.querySelector('.nH');
                 
@@ -37,13 +34,11 @@ class GmailAIAssistant {
     }
 
     observeGmailChanges() {
-        // Observer for Gmail's dynamic content changes
         const observer = new MutationObserver((mutations) => {
             let shouldAddButton = false;
             
             mutations.forEach((mutation) => {
                 if (mutation.addedNodes.length > 0) {
-                    // Check if new email content was added
                     for (let node of mutation.addedNodes) {
                         if (node.nodeType === 1 && 
                             (node.matches && (node.matches('.nH') || node.matches('[role="main"]')) || 
@@ -67,7 +62,6 @@ class GmailAIAssistant {
     }
 
     getEmailBody() {
-        // Wait a bit for email to fully load
         const selectors = [
             '.a3s.aiL',
             '.ii.gt .a3s.aiL',
